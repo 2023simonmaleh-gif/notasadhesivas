@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Divisas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="contenedor-conversor">
+        <header class="header-conversor">
+            <h1>💱 Conversor de Divisas</h1>
+            <p>Cálculo rápido y validación de montos</p>
+        </header>
+
+        <section class="cuerpo-conversor">
+            <!-- Ingreso de monto -->
+            <div class="campo-grupo">
+                <label for="monto">Ingresar Monto (Num.)</label>
+                <input type="number" id="monto" placeholder="Ej: 100" min="0" step="any">
+                <span id="mensaje-error" class="error-texto" aria-live="polite"></span>
+            </div>
+
+            <!-- Selectores de monedas -->
+            <div class="monedas-grid">
+                <div class="campo-grupo">
+                    <label for="moneda-base">Moneda Base</label>
+                    <select id="moneda-base">
+                        <option value="USD" selected>🇺🇸 USD - Dólar</option>
+                        <option value="ARS">🇦🇷 ARS - Peso Arg.</option>
+                        <option value="EUR">🇪🇺 EUR - Euro</option>
+                        <option value="BRL">🇧🇷 BRL - Real</option>
+                    </select>
+                </div>
+
+                <button type="button" id="btn-invertir" class="btn-invertir" title="Invertir monedas">⇄</button>
+
+                <div class="campo-grupo">
+                    <label for="moneda-destino">Moneda Destino</label>
+                    <select id="moneda-destino">
+                        <option value="ARS" selected>🇦🇷 ARS - Peso Arg.</option>
+                        <option value="USD">🇺🇸 USD - Dólar</option>
+                        <option value="EUR">🇪🇺 EUR - Euro</option>
+                        <option value="BRL">🇧🇷 BRL - Real</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Botón de acción -->
+            <button type="button" id="btn-convertir" class="btn-principal">CONVERTIR</button>
+
+            <!-- Caja de resultado -->
+            <div class="caja-resultado" aria-live="polite">
+                <span class="etiqueta-resultado">RESULTADO:</span>
+                <p id="texto-resultado">0.00</p>
+                <small id="detalle-tasa">Ingresá un monto y presioná Convertir</small>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
