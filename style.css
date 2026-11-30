@@ -1,0 +1,193 @@
+:root {
+    --fondo-pagina: #eef2f6;
+    --tarjeta-bg: #ffffff;
+    --borde-suave: #cbd5e1;
+    --acento-principal: #2563eb;
+    --acento-hover: #1d4ed8;
+    --acento-suave: #eff6ff;
+    --texto-principal: #0f172a;
+    --texto-secundario: #64748b;
+    --error-rojo: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #e0e7ff 0%, var(--fondo-pagina) 100%);
+    color: var(--texto-principal);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.contenedor-conversor {
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--tarjeta-bg);
+    border: 1px solid var(--borde-suave);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.header-conversor {
+    background: linear-gradient(135deg, #1e40af, var(--acento-principal));
+    color: #ffffff;
+    padding: 24px 20px;
+    text-align: center;
+}
+
+.header-conversor h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.header-conversor p {
+    font-size: 0.85rem;
+    color: #dbeafe;
+    margin-top: 4px;
+}
+
+.cuerpo-conversor {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--texto-secundario);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--borde-suave);
+    background-color: #f8fafc;
+    color: var(--texto-principal);
+    font-size: 1rem;
+    font-weight: 600;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input[type="number"]:focus,
+select:focus {
+    border-color: var(--acento-principal);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.error-texto {
+    color: var(--error-rojo);
+    font-size: 0.82rem;
+    font-weight: 600;
+    min-height: 18px;
+}
+
+.monedas-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 10px;
+    align-items: end;
+}
+
+.btn-invertir {
+    background-color: var(--acento-suave);
+    color: var(--acento-principal);
+    border: 2px solid #bfdbfe;
+    border-radius: 12px;
+    height: 46px;
+    width: 46px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-invertir:hover {
+    background-color: var(--acento-principal);
+    color: #ffffff;
+    border-color: var(--acento-principal);
+    transform: rotate(180deg);
+}
+
+.btn-principal {
+    background-color: var(--acento-principal);
+    color: #ffffff;
+    border: none;
+    padding: 15px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    transition: all 0.2s ease;
+}
+
+.btn-principal:hover {
+    background-color: var(--acento-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+.caja-resultado {
+    background-color: var(--acento-suave);
+    border: 2px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+}
+
+.etiqueta-resultado {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--acento-principal);
+    letter-spacing: 1px;
+}
+
+#texto-resultado {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--texto-principal);
+    margin: 6px 0;
+    word-break: break-word;
+}
+
+#detalle-tasa {
+    font-size: 0.82rem;
+    color: var(--texto-secundario);
+    font-weight: 500;
+}
+
+@media (max-width: 480px) {
+    .monedas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-invertir {
+        width: 100%;
+        height: 40px;
+    }
+}
